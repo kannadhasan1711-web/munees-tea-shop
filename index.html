@@ -131,3 +131,6 @@ document.getElementById("orderBtn").onclick = () => {
     location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
   }
 };
+renderCategories();
+renderItems();
+search.addEventListener("input", renderItems);
