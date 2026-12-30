@@ -95,15 +95,39 @@ function updateCart(){
  const lines=chosen().map(x=>`${x.name} × ${qty[x.category+"::"+x.name]}`).join(" • ");
  document.getElementById("cartSummary").textContent=lines||"No items selected yet.";
 }
-document.getElementById("orderBtn").onclick=()=>{
- const items=chosen();if(!items.length){alert("Please select at least one item.");return}
- const orderNo="MUN-"+Date.now().toString().slice(-8);
- const table=tableSelect.value;
- const lines=items.map(x=>`${x.category} - ${x.name} x ${qty[x.category+"::"+x.name]} = ₹${x.price*qty[x.category+"::"+x.name]}`);
- const msg=`MUNEES CAFÉ ORDER\nOrder No: ${orderNo}\nTable: ${table}\n\n${lines.join("\n")}\n\nTotal: ₹${total()}\nPayment: Pay at counter`;
- location.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+document.getElementById("orderBtn").onclick = () => {
+  const items = chosen();
+
+ if (!items.length) {
+    alert("Please select at least one item.");
+    return;
+  }
+
+  const orderNo = "MUN-" + Date.now().toString().slice(-8);
+  const table = tableSelect.value;
+
+  const lines = items.map(x =>
+    `${x.name} x ${qty[x.category+"::"+x.name]} = ₹${x.price * qty[x.category+"::"+x.name]}`
+  );
+
+  const message =
+    `MUNEES CAFE ORDER\n` +
+    `Order No: ${orderNo}\n` +
+    `Table: ${table}\n\n` +
+    `ORDER DETAILS:\n${lines.join("\n")}\n\n` +
+    `Total: ₹${total()}\n` +
+    `Payment: Pay at counter - Scan UPI QR\n\n` +
+    `Please confirm this order.`;
+
+  const review =
+    `MUNEES CAFE - FINAL ORDER REVIEW\n\n` +
+    `Order No: ${orderNo}\n` +
+    `Table: ${table}\n\n` +
+    `${lines.join("\n")}\n\n` +
+    `TOTAL: ₹${total()}\n\n` +
+    `Do you want to confirm this order?`;
+
+  if (confirm(review)) {
+    location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+  }
 };
-search.addEventListener("input",renderItems);
-renderCategories();renderItems();updateCart();
-</script>
-</body></html>
